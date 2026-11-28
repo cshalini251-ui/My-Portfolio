@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shalini C — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ivory: #f6f1e9;
+      --ivory-muted: rgba(246, 241, 233, 0.78);
+      --gold: #d6b27c;
+      --gold-soft: rgba(214, 178, 124, 0.35);
+      --glass-bg: rgba(14, 10, 12, 0.44);
+      --glass-border: rgba(246, 241, 233, 0.16);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section, footer, #education {
+      scroll-margin-top: 84px;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: #0b0809;
+      color: var(--ivory);
+      font-family: var(--sans);
+      overscroll-behavior: none;
+      overflow-x: hidden;
+    }
+
+    /* Fixed full-viewport scroll animation canvas */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle readability vignette without hiding the animation */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 65% 45%, rgba(10, 6, 8, 0.08) 0%, rgba(10, 6, 8, 0.48) 100%),
+        linear-gradient(to bottom, rgba(10, 6, 8, 0.25) 0%, rgba(10, 6, 8, 0.14) 40%, rgba(10, 6, 8, 0.5) 100%);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 3vw, 48px);
+    }
+
+    /* FIXED TOP NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: transparent;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .nav-inner {
+      width: 100%;
+      padding: 16px clamp(20px, 3vw, 48px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(14px, 2vw, 28px);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-year {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--ivory-muted);
+      white-space: nowrap;
+    }
+
+    /* 1. HERO & SUMMARY */
+    .hero {
+      min-height: 115vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 96px 0 88px;
+    }
+
+    .star-icon {
+      color: var(--gold);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(64px, 15.5vw, 240px);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      text-align: center;
+      color: var(--ivory);
+      margin: 24px 0 36px;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    .hero-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-top: auto;
+    }
+
+    .hero-intro {
+      max-width: 540px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .hero-role {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+
+    .gold-rule {
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      margin: 20px 0;
+    }
+
+    .hero-bio {
+      font-size: 13.5px;
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--ivory-muted);
+      margin-bottom: 32px;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .resume-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .resume-btn-primary {
+      background: var(--gold);
+      color: #0b0809;
+      font-weight: 500;
+    }
+
+    .resume-btn-primary:hover {
+      background: var(--ivory);
+      border-color: var(--ivory);
+      transform: translateY(-2px);
+    }
+
+    .resume-btn-outline {
+      background: rgba(14, 10, 12, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--ivory);
+    }
+
+    .resume-btn-outline:hover {
+      background: var(--gold);
+      color: #0b0809;
+      transform: translateY(-2px);
+    }
+
+    .stamp {
+      width: 112px;
+      height: 112px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stamp svg {
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .stamp-letter {
+      position: absolute;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--gold);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* SHARED SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 36px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .header-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(246, 241, 233, 0.28);
+    }
+
+    .header-link {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .header-link:hover {
+      color: var(--gold);
+    }
+
+    /* 2. PROJECTS SECTION */
+    .projects-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2.2vw, 32px);
+    }
+
+    .glass-card {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: clamp(24px, 2.4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--gold);
+      background: rgba(14, 10, 12, 0.58);
+      transform: translateY(-4px);
+    }
+
+    .card-index {
+      font-family: var(--serif);
+      font-size: 28px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.2vw, 30px);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ivory);
+      margin-bottom: 14px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--ivory-muted);
+    }
+
+    /* 3. INTERNSHIP EXPERIENCE & EDUCATION */
+    .exp-edu-section {
+      min-height: 105vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 0;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(28px, 4vw, 64px);
+      width: 100%;
+      align-items: start;
+    }
+
+    .col-heading {
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .exp-role {
+      font-family: var(--serif);
+      font-size: clamp(26px, 2.4vw, 34px);
+      font-weight: 400;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+
+    .exp-company {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--ivory-muted);
+    }
+
+    .bullet-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 10px;
+      color: var(--gold);
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .edu-item {
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(246, 241, 233, 0.14);
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-degree {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+
+    .edu-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ivory-muted);
+      font-weight: 300;
+    }
+
+    .edu-highlight {
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    /* 4. TECHNICAL SKILLS, SOFT SKILLS & CERTIFICATES */
+    .skills-section {
+      min-height: 110vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 24px);
+      margin-bottom: 36px;
+    }
+
+    .skill-card {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 22px;
+    }
+
+    .skill-cat {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .skill-items {
+      font-size: 13px;
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--ivory-muted);
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: clamp(14px, 1.8vw, 24px);
+    }
+
+    .soft-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .soft-tag {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+      border: 1px solid var(--gold-soft);
+      padding: 6px 12px;
+      background: rgba(214, 178, 124, 0.08);
+    }
+
+    /* 5. FOOTER / CONTACT */
+    .footer-section {
+      min-height: 55vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 80px 0 56px;
+    }
+
+    .footer-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr 1.1fr auto;
+      gap: clamp(24px, 3.5vw, 56px);
+      align-items: start;
+      padding-top: 44px;
+      border-top: 1px solid rgba(246, 241, 233, 0.22);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    .footer-cta {
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.5vw, 30px);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .footer-cta .star-icon {
+      display: block;
+      margin-top: 18px;
+      font-size: 16px;
+    }
+
+    .footer-col {
+      border-left: 1px solid rgba(246, 241, 233, 0.2);
+      padding-left: 24px;
+    }
+
+    .footer-heading {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ivory-muted);
+      font-weight: 300;
+    }
+
+    .footer-links a {
+      color: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.25s ease;
+      word-break: break-word;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .social-badge {
+      width: 20px;
+      height: 20px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 10px;
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .monogram {
+      font-family: var(--serif);
+      font-size: clamp(54px, 6vw, 78px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--gold);
+      align-self: center;
+      user-select: none;
+    }
+
+    @media (max-width: 1024px) {
+      .projects-grid,
+      .extras-grid {
+        grid-template-columns: 1fr;
+      }
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-col {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-body {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .skills-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">SHALINI C</a>
+      <ul class="nav-links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <span class="nav-year"><span class="star-icon">✦</span> 2026</span>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="top">
+      <div class="container">
+        <h1 class="hero-title">PORTFOLIO</h1>
+      </div>
+
+      <div class="container">
+        <div class="hero-body">
+          <div class="hero-intro">
+            <h2 class="hero-role">SOFTWARE &amp; WEB<br />DEVELOPER</h2>
+            <div class="gold-rule"></div>
+            <div class="hero-name">SHALINI C</div>
+            <div class="hero-actions">
+              <a href="resume.html" target="_blank" rel="noopener" class="resume-btn resume-btn-primary">VIEW RESUME</a>
+              <a href="Shalini_C_Resume.pdf" download="Shalini_C_Resume.pdf" class="resume-btn resume-btn-outline">DOWNLOAD RESUME</a>
+            </div>
+          </div>
+
+          <div class="stamp" aria-label="Software and Web Development">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="rgba(246,241,233,0.75)" font-size="8.2" letter-spacing="3.2" font-family="Inter, sans-serif">
+                <textPath href="#stampCircle">SOFTWARE &amp; WEB DEVELOPMENT •</textPath>
+              </text>
+            </svg>
+            <span class="stamp-letter">S</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROJECTS -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-label">PROJECTS</h2>
+          <div class="header-line"></div>
+          <a href="https://github.com/cshalini251-ui" target="_blank" rel="noopener" class="header-link">GITHUB.COM/CSHALINI251-UI →</a>
+        </div>
+
+        <div class="projects-grid">
+          <article class="glass-card">
+            <div>
+              <div class="card-index">01</div>
+              <h3 class="card-title">SparkyFit – Personal Fitness Platform</h3>
+            </div>
+            <p class="card-desc">
+              A personal fitness platform concept designed to help users manage their wellness journey. Planned features include individual fitness goals, workout routines, and progress tracking to encourage consistent and healthy habits.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div>
+              <div class="card-index">02</div>
+              <h3 class="card-title">Calculator Application</h3>
+            </div>
+            <p class="card-desc">
+              Developed a calculator application that performs common arithmetic operations through a simple, user-friendly interface. Focused on clear layout, input handling, and accurate calculation logic.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div>
+              <div class="card-index">03</div>
+              <h3 class="card-title">Personal Portfolio Website</h3>
+            </div>
+            <p class="card-desc">
+              Created a personal portfolio website to present technical skills, educational background, and projects in a structured professional format, helping recruiters and collaborators review experience and work.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERNSHIP EXPERIENCE & EDUCATION -->
+    <section class="exp-edu-section" id="experience">
+      <div class="container">
+        <div class="two-col-grid">
+          <div class="glass-card">
+            <h2 class="col-heading">INTERNSHIP EXPERIENCE</h2>
+            <h3 class="exp-role">AI &amp; Cloud Computing Intern</h3>
+            <p class="exp-company">Aikshetra Tech Solution Private Limited, Tumakuru</p>
+            <ul class="bullet-list">
+              <li>Gained practical exposure to Artificial Intelligence (AI) and Cloud Computing while contributing to real-world project activities.</li>
+              <li>Explored AI and productivity tools including Kimi, Gamma, NotebookLM, Figma, Antigravity, Lovable, and Snitch for research, ideation, visual design, and project workflows.</li>
+              <li>Developed an understanding of how emerging AI tools can support practical problem-solving and project development.</li>
+            </ul>
+          </div>
+
+          <div class="stack-col">
+            <div class="glass-card" id="education">
+              <h2 class="col-heading">EDUCATION</h2>
+              <div class="edu-item">
+                <div class="edu-degree">Master of Computer Applications (MCA)</div>
+                <div class="edu-meta">
+                  <span>RV Institute of Technology and Management</span>
+                  <span class="edu-highlight">2026</span>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+                <div class="edu-meta">
+                  <span>Vidya First Grade College, Tumakuru</span>
+                  <span class="edu-highlight">CGPA: 9.07</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <h2 class="col-heading">PROBLEM-SOLVING &amp; LEARNING</h2>
+              <p class="card-desc">
+                Practising coding and problem-solving on LeetCode; developing a stronger understanding of data structures, algorithms, and software development fundamentals.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TECHNICAL SKILLS, SOFT SKILLS & CERTIFICATES -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-label">TECHNICAL SKILLS</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-cat">Programming Languages</div>
+            <p class="skill-items">C, Python, Java, JavaScript</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Backend Technologies</div>
+            <p class="skill-items">Node.js, PHP, RESTful APIs</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Frontend Technologies</div>
+            <p class="skill-items">HTML, CSS, React.js</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Databases</div>
+            <p class="skill-items">MySQL, PostgreSQL, MongoDB</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">APIs &amp; Authentication</div>
+            <p class="skill-items">REST APIs, WebSocket APIs</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Software Concepts</div>
+            <p class="skill-items">Object-Oriented Programming (OOP), Data Structures, Algorithms, Software Development Life Cycle (SDLC)</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Cloud &amp; Platforms</div>
+            <p class="skill-items">Amazon Web Services (AWS), Google Cloud Platform (GCP)</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Tools &amp; Platforms</div>
+            <p class="skill-items">Git, GitHub, Linux, Visual Studio Code, MS Office, Jira, Figma, NotebookLM, LeetCode</p>
+          </div>
+        </div>
+
+        <div class="extras-grid">
+          <div class="skill-card">
+            <div class="skill-cat">Soft Skills</div>
+            <div class="soft-tags">
+              <span class="soft-tag">Communication</span>
+              <span class="soft-tag">Teamwork</span>
+              <span class="soft-tag">Problem-Solving</span>
+              <span class="soft-tag">Adaptability</span>
+              <span class="soft-tag">Time Management</span>
+              <span class="soft-tag">Quick Learning</span>
+              <span class="soft-tag">Attention to Detail</span>
+              <span class="soft-tag">Self-Motivation</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-cat">Certificates</div>
+            <ul class="bullet-list">
+              <li>C Programming – Infosys Springboard</li>
+              <li>Java Programming – Great Learning</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-cat">Focus Areas</div>
+            <p class="skill-items">
+              Full-stack web development, RESTful &amp; WebSocket APIs, AI &amp; Cloud Computing workflows, and Data Structures &amp; Algorithms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER / CONTACT -->
+    <footer class="footer-section" id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-cta">
+            LET'S CREATE<br />SOMETHING<br />IMPACTFUL
+            <span class="star-icon">✦</span>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">CONTACT</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:cshalini251@gmail.com">cshalini251@gmail.com</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">PROFILES</h3>
+            <ul class="footer-links">
+              <li><a href="https://github.com/cshalini251-ui" target="_blank" rel="noopener"><span class="social-badge">GH</span> github.com/cshalini251-ui</a></li>
+              <li><a href="https://linkedin.com/in/shalini-c-303184404" target="_blank" rel="noopener"><span class="social-badge">in</span> linkedin.com/in/shalini-c-303184404</a></li>
+            </ul>
+          </div>
+
+          <div class="monogram" aria-hidden="true">S/C</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const FRAME_COUNT = 238;
+      const FRAME_PATH = (index) =>
+        `ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
+
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      const frames = new Array(FRAME_COUNT);
+      let targetFrame = 0;
+      let currentFrame = 0;
+      let lastDrawnIndex = -1;
+      let lastTime = performance.now();
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        lastDrawnIndex = -1;
+        updateTargetFromScroll();
+        drawFrame(Math.round(currentFrame));
+      }
+
+      function findNearestLoaded(index) {
+        if (frames[index] && frames[index].complete && frames[index].naturalWidth > 0) {
+          return frames[index];
+        }
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          const prev = index - offset;
+          if (prev >= 0 && frames[prev] && frames[prev].complete && frames[prev].naturalWidth > 0) {
+            return frames[prev];
+          }
+          const next = index + offset;
+          if (next < FRAME_COUNT && frames[next] && frames[next].complete && frames[next].naturalWidth > 0) {
+            return frames[next];
+          }
+        }
+        return null;
+      }
+
+      function drawFrame(index) {
+        const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, index));
+        const img = findNearestLoaded(clamped);
+        if (!img) return;
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const viewRatio = vw / vh;
+
+        let drawWidth, drawHeight, offsetX, offsetY;
+        if (viewRatio > imgRatio) {
+          drawWidth = vw;
+          drawHeight = vw / imgRatio;
+          offsetX = 0;
+          offsetY = (vh - drawHeight) * 0.5;
+        } else {
+          drawHeight = vh;
+          drawWidth = vh * imgRatio;
+          offsetX = (vw - drawWidth) * 0.5;
+          offsetY = 0;
+        }
+
+        ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        lastDrawnIndex = clamped;
+      }
+
+      function updateTargetFromScroll() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) {
+          targetFrame = 0;
+          return;
+        }
+        const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+        targetFrame = progress * (FRAME_COUNT - 1);
+      }
+
+      function tick(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+
+        const factor = 1 - Math.exp(-12 * dt);
+        currentFrame += (targetFrame - currentFrame) * factor;
+
+        if (Math.abs(targetFrame - currentFrame) < 0.01) {
+          currentFrame = targetFrame;
+        }
+
+        const frameIndex = Math.round(currentFrame);
+        if (frameIndex !== lastDrawnIndex) {
+          drawFrame(frameIndex);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function preloadFrames() {
+        const loadRest = () => {
+          for (let i = 2; i <= FRAME_COUNT; i++) {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = FRAME_PATH(i);
+            img.onload = () => {
+              frames[i - 1] = img;
+              if (Math.round(currentFrame) === i - 1 && lastDrawnIndex !== i - 1) {
+                drawFrame(i - 1);
+              }
+            };
+          }
+        };
+
+        const first = new Image();
+        first.src = FRAME_PATH(1);
+        first.onload = () => {
+          frames[0] = first;
+          drawFrame(0);
+          loadRest();
+        };
+        first.onerror = loadRest;
+      }
+
+      window.addEventListener('scroll', updateTargetFromScroll, { passive: true });
+      window.addEventListener('resize', resizeCanvas);
+
+      resizeCanvas();
+      updateTargetFromScroll();
+      preloadFrames();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
